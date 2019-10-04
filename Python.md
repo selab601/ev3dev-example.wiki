@@ -13,12 +13,12 @@ $ gcc prog.c -o prog
 $ ./a.out
 ```
 
-python
+Python
 ```
 $ python3 prog
 ```
 
-## main関数
+## main 関数
 
 C
 ```C
@@ -27,7 +27,7 @@ int main(void){
 }
 ```
 
-python
+Python
 ```python
 # 明示的な main 関数はないので直接書く
 print("Hellow world")
@@ -40,12 +40,14 @@ C
 /* これはコメント */
 ```
 
+Python
 ```python
 # これはコメント
 ```
 
 ## 数、文字、特殊な要素
 
+C
 ```C
 1;
 1.1;
@@ -54,6 +56,7 @@ C
 NULL
 ```
 
+Python
 ```python
 1
 1.1
@@ -65,6 +68,7 @@ False
 
 ## 変数
 
+C
 ```C
 int a = 1;
 int b = 2;
@@ -75,6 +79,7 @@ float b = 2.2;
 float c = a - b;
 ```
 
+Python
 ```python
 # 型名はいらない
 # 代入する値で型は決まる
@@ -92,6 +97,7 @@ c = a + b
 
 ## 関数
 
+C
 ```C
 int f(int x, int y);
 
@@ -107,6 +113,7 @@ int main(void)
 }
 ```
 
+Python
 ```python
 # 引数宣言の後にコロン必須 (波括弧は要らない)
 def f(x, y):
@@ -118,6 +125,7 @@ f(3, 4);
 
 ## 四則演算
 
+C
 ```C
 2 + 1 == 3;
 3 - 2 == 1;
@@ -126,6 +134,7 @@ f(3, 4);
 6 % 5 == 1;
 ```
 
+Python
 ```python
 # 除算を除いて C と一緒
 2 + 1 == 3
@@ -138,6 +147,7 @@ f(3, 4);
 
 ## 比較
 
+C
 ```C
 1 + 2 == 3;
 1 + 2 != 4;
@@ -146,6 +156,7 @@ f(3, 4);
 1 + 2 >= 0;
 ```
 
+Python
 ```python
 1 + 2 == 3
 1 + 2 != 4
@@ -156,6 +167,7 @@ f(3, 4);
 
 ## if
 
+C
 ```C
 if (a < b) {
 	printf("small\n");
@@ -165,6 +177,7 @@ else {
 	printf("large\n");
 ```
 
+Python
 ```python
 # 条件式にカッコは要らない
 # 条件式の後にコロン必須
@@ -180,6 +193,7 @@ else:
 
 ## while
 
+C
 ```C
 while (a < b) {
 	printf("small\n");
@@ -191,6 +205,7 @@ while (1) {
 }
 ```
 
+Python
 ```python
 # 条件式の後にコロン必須
 while a < b:
@@ -203,11 +218,13 @@ while True:
 
 ## AND、OR
 
+C
 ```C
 a && b;
 c || d;
 ```
 
+Python
 ```python
 a and b;
 c or d;
@@ -216,10 +233,12 @@ c or d;
 
 ## include
 
+C
 ```C
 #include <stdio.h>
 ```
 
+Python
 ```python
 import os
 ```
