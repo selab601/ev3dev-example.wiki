@@ -17,8 +17,15 @@ ev3dev で Hello world を動かす
    1. Bluetooth でネットワーク接続
 
       (ev3 本体画面の操作)
-      
-      /[Wireless and Networks]/[Bluetooth]/[Powered] を選択する。
+
+      /[Wireless and Networks]/[Tethering]/[Bluetooth] を選択する。
+      画面左上に IP アドレスが表示されているのを確認する (例. 192.168.0.1)。
+      場合によっては表示が消えている場合がある。
+      その場合は /[Wireless and Networks]/[Tethering]/[Network Info] から確認する。
+
+      /[Wireless and Networks]/[Bluetooth]/[Powered] を選択する。\
+      (**注意**) モータを接続したまま起動すると [Bluetooth] の項目が Not available となるバグがある。
+      その場合はモータポートからケーブルを取り外して再起動する。再起動後にケーブルを再接続する。
 
       /[Wireless and Networks]/[Bluetooth]/[Start Scan] を選択する。
 
@@ -27,11 +34,6 @@ ev3dev で Hello world を動かす
       PIN (513338のような数列) が表示されるので [Accept] を選択。同じく PC 側でも接続を受け入れる。
       これで ev3dev 側、PC 側双方でお互いのことが Bluetooth 機器として見えるようになったが、
       この時点ではまだネットワーク接続は完了していない。
-
-      /[Wireless and Networks]/[Tethering]/[Bluetooth] を選択する。
-      画面左上に IP アドレスが表示されているのを確認する (例. 192.168.0.1)。
-      場合によっては表示が消えている場合がある。
-      その場合は /[Wireless and Networks]/[Tethering]/[Network Info] から確認する。
 
       (PC の操作)
 
