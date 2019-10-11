@@ -39,6 +39,10 @@ m = LargeMotor(OUTPUT_A) # モータの取得
 speed = SpeedPercent(5) # モータを回す速度 (モータの最高速度の5%) を指定
 m.on_for_rotations(speed, 1) # 1回だけ回す
 ```
+またモータにはブレーキ機能がついている。ブレーキを on にすると、モータが止まるときに
+惰性で動くのを止めることができる。デフォルトでは on になっている。
+モータを止める際にブレーキを使わないようにするには `on_for_rotations(speed, 1, break=False)`
+のようにする。
 
 角度を指定して回すには `LargeMotor.on_for_degrees()` メソッドを使い、
 どれだけ回ったか調べるには `LargeMotor.position` メンバ変数から取得する。
@@ -71,3 +75,67 @@ m.on_for_rotations(speed, 1)
 
 ## 簡易モータライブラリリファレンス
 
+以下 `ev3dev2.motor` モジュール内の機能の説明。使うには `import ev3dev2.motor`
+としてモジュール全体を取り込むか、`from ev3dev2.motor import OUTPUT_A` のように指定する
+(前者の場合、機能を使うときには `ev3dev2.motor.OUTPUT_A` のように完全名を指定する)。
+
+より多くのことを知りたい場合は
+[公式のリファレンス](https://python-ev3dev.readthedocs.io/en/ev3dev-stretch/motors.html)
+を参考にしてほしい。
+
+### address
+
+`OUTPUT_A`
+
+`OUTPUT_B`
+
+`OUTPUT_C`
+
+`OUTPUT_D`
+
+モータポートのアドレスを表す定数。
+
+### LargeMotor
+
+`LargeMotor(address)`
+
+サーボモータ L を制御するクラス。 `address` には [address](#address)
+の定数を指定する。
+
+### MediumMotor
+
+`MediumMotor(address)`
+
+サーボモータ M を制御するクラス。 `address` には [address](#address)
+の定数を指定する。
+
+### speed
+
+`SpeedPercent(percent)`
+
+`SpeedRPS(rotations_per_sec)`
+
+`SpeedDPS(degrees_per_sec)`
+
+モータの回すスピードを表すクラス。
+上から順に、パーセントで指定する方法、秒あたりの回転数で指定する方法、
+秒あたりの回転角度で指定する方法になる。
+
+### on()
+
+`Motor.on(speed, break=True)`
+
+`Motor.on_for_rotations(speed, rotations, break=True)`
+
+`Motor.on_for_degrees(speed, degrees, break=True)`
+
+`Motor.on_for_seconds(speed, seconds, break=True)`
+
+`on()` メソッドは `speed` の速度で回り続ける (他の方法で止めない限り止まらない)。
+`break` はモータを止める際にブレーキをかけるかどうか指定する。
+
+`on_for_rotations()` は回る回数を `rotations` 周で指定、
+`on_for_degrees()` は回る角度を `degrees` 度で指定、
+`on_for_seconds()` は回る時間を `seconds` 秒で指定。
+
+### max_speed
