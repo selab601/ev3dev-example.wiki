@@ -244,8 +244,13 @@ Python
 ```python
 import os # os モジュール内の全て (関数, 変数, 定数, ...) をファイルに取り込む
 from os import getcwd # os モジュールから、getcwd 関数のみ取り込む
+import ev3dev2.motor as m # モジュールに別名を与える
 
 # カレントディレクトリを表示する
 print(os.getcwd())
 print(getcwd())
+
+# 別名でモジュール名を参照する
+# ev3dev.motor.list_motors() と同義
+m.list_motors()
 ```
