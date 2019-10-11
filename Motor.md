@@ -138,4 +138,38 @@ m.on_for_rotations(speed, 1)
 `on_for_degrees()` は回る角度を `degrees` 度で指定、
 `on_for_seconds()` は回る時間を `seconds` 秒で指定。
 
-### max_speed
+### polarity
+
+`Motor.polarity`
+
+`Motor.POLARITY_NORMAL`
+
+`Motor.POLARITY_INVERSE`
+
+モータの回る向きを指定する。`Motor.POLARITY_NORMAL` と
+`Motor.POLARITY_INVERSE` が指定できる。`Motor.POLARITY_INVERSE` の回る方向は、
+`Motor.POLARITY_NORMAL` の逆方向。
+
+### speed
+
+`speed`
+
+`max_speed`
+
+
+
+上から順に、モータの動いている速度 `speed`、モータの最高速度 `max_speed` を表す。
+
+
+
+### run()
+
+`run_forever()`
+
+`run_to_abs_pos()`
+
+`run_to_rel_pos()`
+
+`speed_sp`
+
+`speed_sp` はモータの回す速度を指定する。`speed_sp` の値は、速度指定に使われる。
