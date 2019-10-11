@@ -10,7 +10,7 @@
 C
 ```
 $ gcc prog.c -o prog
-$ ./a.out
+$ ./prog
 ```
 
 Python
@@ -64,6 +64,7 @@ Python
 "string"
 True
 False
+None
 ```
 
 ## 変数
@@ -175,6 +176,7 @@ else if (a == b) {
 	printf("same\n");
 else {
 	printf("large\n");
+}
 ```
 
 Python
@@ -240,5 +242,10 @@ C
 
 Python
 ```python
-import os
+import os # os モジュール内の全て (関数, 変数, 定数, ...) をファイルに取り込む
+from os import getcwd # os モジュールから、getcwd 関数のみ取り込む
+
+# カレントディレクトリを表示する
+print(os.getcwd())
+print(getcwd())
 ```
