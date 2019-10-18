@@ -93,7 +93,10 @@ m.on_for_rotations(speed, 1)
 
 `OUTPUT_D`
 
-モータポートのアドレスを表す定数。
+`Motor.address`
+
+`OUTPUT_*` はモータポートのアドレスを表す定数。
+`Motor.address` は現在取得中のモータのアドレスを返す。
 
 ### LargeMotor
 
@@ -109,7 +112,7 @@ m.on_for_rotations(speed, 1)
 サーボモータ M を制御するクラス。 `address` には [address](#address)
 の定数を指定する。
 
-### speed
+### Speed
 
 `SpeedPercent(percent)`
 
@@ -117,59 +120,109 @@ m.on_for_rotations(speed, 1)
 
 `SpeedDPS(degrees_per_sec)`
 
-モータの回すスピードを表すクラス。
-上から順に、パーセントで指定する方法、秒あたりの回転数で指定する方法、
-秒あたりの回転角度で指定する方法になる。
+モータの速度を表すクラス。[on()](#Motor.on()) の速度指定 `speed` に使う。
+`SpeedPercent()` はパーセントで表す方法、
+`SpeedRPS` は秒あたりの回転数で指定する方法、
+`SpeedDPS` は秒あたりの回転角度で指定する方法になる。
 
-### on()
 
-`Motor.on(speed, break=True)`
+### Motor.on()
 
-`Motor.on_for_rotations(speed, rotations, break=True)`
+`Motor.on(speed, brake=True)`
 
-`Motor.on_for_degrees(speed, degrees, break=True)`
+`Motor.on_for_rotations(speed, rotations, brake=True)`
 
-`Motor.on_for_seconds(speed, seconds, break=True)`
+`Motor.on_for_degrees(speed, degrees, brake=True)`
+
+`Motor.on_for_seconds(speed, seconds, brake=True)`
 
 `on()` メソッドは `speed` の速度で回り続ける (他の方法で止めない限り止まらない)。
-`break` はモータを止める際にブレーキをかけるかどうか指定する。
+`brake` はモータを止める際にブレーキをかけるかどうか指定する。`False` を指定すると、
+モータはある程度惰性で回りつづける。
 
 `on_for_rotations()` は回る回数を `rotations` 周で指定、
 `on_for_degrees()` は回る角度を `degrees` 度で指定、
 `on_for_seconds()` は回る時間を `seconds` 秒で指定。
 
-### polarity
+### Motor.run()
 
-`Motor.polarity`
+`Motor.run_forever(kwargs**)`
+
+`Motor.run_to_abs_pos(kwargs**)`
+
+`Motor.run_to_rel_pos(kwargs**)`
+
+`kwargs**` には以下のパラメータが指定可能。[on()](#Motor.on())
+に比べて細かい制御ができる。呼び出しは `run_forever(speed_sp = 10)` のようにする。
+(指定しない場合は、前回の呼び出し時の値か、メンバ変数を直接設定した値が使われる)。
+
+`run_forever()` は呼び出すと回りつづける、
+`run_to_abs_pos()` は [position_sp](posion_sp) に到達するまで回りつづける、
+`run_to_rel_pos()` は [posion](#Motor.position) + [position_sp](posion_sp)
+に到達するまで回りつづける
+
+#### speed_sp
+
+モータの回す速度を指定する。'-max_speed` から `max_speed` の値を指定することができる。
+。 `< 0` の値を指定すると、`> 0` とは反対方向に回る。
+値の意味については [speed](#Motor.speed) を参考にすること。
+
+#### polarity
+
+`polarity`
 
 `Motor.POLARITY_NORMAL`
 
 `Motor.POLARITY_INVERSE`
 
-モータの回る向きを指定する。`Motor.POLARITY_NORMAL` と
-`Motor.POLARITY_INVERSE` が指定できる。`Motor.POLARITY_INVERSE` の回る方向は、
-`Motor.POLARITY_NORMAL` の逆方向。
+モータの回る向きを指定する。`POLARITY_NORMAL` と
+`POLARITY_INVERSE` が指定できる。`POLARITY_NORMAL` の場合回る方向は、モータのポートを自分から見て左側、白い部分が上になるようにして、時計回りに回る。`POLARITY_INVERSE` の回る方向は反時計回り。
 
-### speed
+#### stop_action
 
-`speed`
+`stop_action`
 
-`max_speed`
+`coast`
+
+`brake`
+
+`hold`
+
+`coast` はモータの動力は止めるがモータの回転自体は惰性である程度回りつづける、
+`brake` はモータの動力を止めモータの回転自体も即座に止める、
+`hold` はモータの位置をその場に止めようとする (`stop` と違い外部からの力で回そうとしても抵抗する)。
+
+#### ramp_{up,down}_sp
+
+`ramp_up_sp`
+
+`ramp_down_sp`
+
+
+#### posion_sp
+
+p
 
 
 
-上から順に、モータの動いている速度 `speed`、モータの最高速度 `max_speed` を表す。
+### Motor.count_per_rot
+
+`Motor.count_per_rot`
+
+モータが1回転するまでのモータの計測数。
+
+### Motor.position
 
 
 
-### run()
+### Motor.speed
 
-`run_forever()`
+`Motor.speed`
 
-`run_to_abs_pos()`
+`Motor.max_speed`
 
-`run_to_rel_pos()`
+モータの現在の速度 `speed` と、モータの出せる最高速度 `max_speed` を表す。
+具体的には秒あたりのモータの計測数を表す。 [count_per_rot](#Motor.count_per_rot) から
+モータの秒あたりの回転数を算出できる。 例えば、 `max_speed / count_per_rot` はモータの
+1秒あたりの最大回転数を表す。
 
-`speed_sp`
-
-`speed_sp` はモータの回す速度を指定する。`speed_sp` の値は、速度指定に使われる。
