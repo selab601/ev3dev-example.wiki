@@ -24,8 +24,7 @@ ev3dev で Hello world を動かす
       その場合は /[Wireless and Networks]/[Tethering]/[Network Info] から確認する。
 
       /[Wireless and Networks]/[Bluetooth]/[Powered] を選択する。\
-      (**注意**) モータを接続したまま起動すると [Bluetooth] の項目が Not available となるバグがある。
-      その場合はモータポートからケーブルを取り外して再起動する。再起動後にケーブルを再接続する。
+      (**注意**) モータを接続したまま起動すると [Bluetooth] の項目が Not available となるバグがある。その場合は再起動して天に祈る。それでも Not available となる場合があるが、やっぱり再起動する。
 
       /[Wireless and Networks]/[Bluetooth]/[Start Scan] を選択する。
 
