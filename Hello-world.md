@@ -24,15 +24,14 @@ ev3dev で Hello world を動かす
       その場合は /[Wireless and Networks]/[Tethering]/[Network Info] から確認する。
 
       /[Wireless and Networks]/[Bluetooth]/[Powered] を選択する。\
-      (**注意**) モータを接続したまま起動すると [Bluetooth] の項目が Not available となるバグがある。その場合は再起動して天に祈る。それでも Not available となる場合があるが、やっぱり再起動する。
+      (**注意**) [Bluetooth] の項目が Not available となるバグがある。その場合は再起動して天に祈る。それでも Not available となる場合があるが、やっぱり再起動する。
 
       /[Wireless and Networks]/[Bluetooth]/[Start Scan] を選択する。
 
       /[Wireless and Networks]/[Bluetooth]/[Devices]-[接続先PC]/[Pair] を選択する。
 
       PIN (513338のような数列) が表示されるので [Accept] を選択。同じく PC 側でも接続を受け入れる。
-      これで ev3dev 側、PC 側双方でお互いのことが Bluetooth 機器として見えるようになったが、
-      この時点ではまだネットワーク接続は完了していない。
+      続いてPCの操作に移る。
 
       (PC の操作)
 
@@ -155,39 +154,3 @@ ev3dev で Hello world を動かす
 
 以上で Hello world は終わり。別ページで
 [センサ](#Sensor) の話と [モータ](#Motor) の話があります。次はそこへ行きましょう。
-
-
-## 補足
-
-以下ファイルの権限や `chmod` について忘れている人向けの説明。
-ファイルの権限っていうのが気になる人だけ読めばいいと思います
-(この先プログラム作成、実行するのに必要な知識ではないので)。
-```
-$ # 左の -rw-r--r-- に注目
-$ ls -l
-total 4
--rw-r--r--  1 robot  robot  ??  10  3  21:21
-```
-
-`-rw-r--r--`がファイルに与えられた権限で左から、
-
-- `-`: 普通のファイル。ディレクトリの場合は`d`
-- `rw-`: 所有ユーザ (ここでは robot) が読み込み (`r`)、書き込み (`w`) ができる。
-  実行 (`x`) はできない。
-- `r--`: 所有グループ (ここでは robot) が読み込みできる。
-- `r--`: その他のユーザが読み込みできる。
-
-という意味。`chmod 744`というのは、`-rwxr--r--`に権限を変えるコマンドのこと。
-なんで `7` なのかっていうと、`rwx` をビット列に見立てて `111`、
-`7`。`4` も同じ理由で、`r--` = `100` = `4`。
-`744` の意味は左から、ユーザ、所有グループ、その他のユーザの意味。
-
-実行例
-```
-$ chmod 744 helloworld
-$ ls -l
-total 4
--rwxr--r-- 1 robot robot 41 Mar  4 09:13 helloworld
-```
-
-ちなみに `chmod 644` とすれば、`-rw-r--r--` に戻る。
