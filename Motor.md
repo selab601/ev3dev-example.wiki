@@ -164,7 +164,7 @@ m.on_for_rotations(speed, 1)
 #### speed_sp
 
 モータの回す速度を指定する。'-max_speed` から `max_speed` の値を指定することができる。
-。 `< 0` の値を指定すると、`> 0` とは反対方向に回る。
+。赤色の回転部が付いている方が正の方向 (`> 0`)。
 値の意味については [speed](#Motor.speed) を参考にすること。
 
 #### polarity
@@ -200,8 +200,6 @@ m.on_for_rotations(speed, 1)
 
 
 #### posion_sp
-
-p
 
 
 
