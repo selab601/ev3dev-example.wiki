@@ -163,9 +163,9 @@ m.on_for_rotations(speed, 1)
 
 #### speed_sp
 
-モータの回す速度を指定する。'-max_speed` から `max_speed` の値を指定することができる。
+モータの回す速度を指定する。`-max_speed` から `max_speed` の値を指定することができる。
 。赤色の回転部が付いている方が正の方向 (`> 0`)。
-値の意味については [speed](#Motor.speed) を参考にすること。
+詳細は [speed](#Motor.speed) を参考。
 
 #### polarity
 
@@ -176,7 +176,9 @@ m.on_for_rotations(speed, 1)
 `Motor.POLARITY_INVERSE`
 
 モータの回る向きを指定する。`POLARITY_NORMAL` と
-`POLARITY_INVERSE` が指定できる。`POLARITY_NORMAL` の場合回る方向は、モータのポートを自分から見て左側、白い部分が上になるようにして、時計回りに回る。`POLARITY_INVERSE` の回る方向は反時計回り。
+`POLARITY_INVERSE` が指定できる。
+`POLARITY_NORMAL` の場合、正の方向はモータの回転部側に向かう (`speed_sp`で指定する)。
+`POLARITY_INVERSE` の場合は逆。
 
 #### stop_action
 
@@ -220,7 +222,8 @@ m.on_for_rotations(speed, 1)
 `Motor.max_speed`
 
 モータの現在の速度 `speed` と、モータの出せる最高速度 `max_speed` を表す。
-具体的には秒あたりのモータの計測数を表す。 [count_per_rot](#Motor.count_per_rot) から
-モータの秒あたりの回転数を算出できる。 例えば、 `max_speed / count_per_rot` はモータの
-1秒あたりの最大回転数を表す。
+具体的には秒あたりのロータリエンコーダの計測数を表す。
+[count_per_rot](#Motor.count_per_rot) を使って
+モータの秒あたりの回転数を算出できる。
+例えば、 `max_speed / count_per_rot` はモータの1秒あたりの最大回転数を表す。
 
